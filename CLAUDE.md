@@ -35,3 +35,9 @@ rm -r -force build, __pycache__
 **颜色系统**: `MODE_COLORS` 字典定义三种模式的主色和深色变体，按钮、进度环、时间文字统一配色。专注红 `#e74c3c` / 短休绿 `#2ecc71` / 长休蓝 `#3498db`。深色背景 `#1a1a2e`。
 
 **模式切换**: 手动切换即时生效。计时结束时自动切换：专注→短休，每4个番茄→长休，休息→专注。自动切换后会立即 `start()` 开始新计时。
+
+## Git 远程仓库
+
+- 仓库: `https://github.com/wangshan19861228/pomodoro`
+- 推送前需确保代理可用: `git config --global http.proxy http://127.0.0.1:7897` (Clash 等工具)
+- 提交后 `git push` 即可
