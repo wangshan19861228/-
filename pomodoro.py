@@ -76,6 +76,8 @@ class RoundedButton(tk.Canvas):
         self._command = command
         self._btn_state = state
         self._hovered = False
+        self._req_w = width
+        self._req_h = height
 
         parent_bg = parent.cget("bg") if parent.cget("bg") else "#1a1a2e"
         tk.Canvas.__init__(self, parent, width=width, height=height,
@@ -84,12 +86,14 @@ class RoundedButton(tk.Canvas):
         self.bind("<Enter>", self._on_enter)
         self.bind("<Leave>", self._on_leave)
         self.bind("<Button-1>", self._on_click)
-        self._redraw()
+        self.after(1, self._redraw)
 
     def _redraw(self):
         self.delete("all")
-        w = self.winfo_width() or 80
-        h = self.winfo_height() or 32
+        w = self.winfo_width()
+        h = self.winfo_height()
+        if w < 2: w = self._req_w
+        if h < 2: h = self._req_h
         r = self._radius
 
         if self._btn_state == "disabled":
